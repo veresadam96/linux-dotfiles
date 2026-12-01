@@ -33,7 +33,7 @@ collect_block_devices_for_unmount() {
 }
 
 collect_block_devices_for_mount() {
-	unmounted_partitions=($(lsblk -ln -o NAME --filter 'MOUNTPOINT !~ ".+" && TYPE == "part"' | xargs));
+	unmounted_partitions=($(lsblk -ln -o NAME --filter 'MOUNTPOINT !~ ".+" && FSTYPE =~ ".+" && FSTYPE != "swap" && (TYPE == "part" || TYPE == "disk")' | xargs));
 	for part in "${unmounted_partitions[@]}"; do
 		device="/dev/$part";
 		add_block_device_option "${device}";
@@ -50,23 +50,25 @@ collect_iphone_device_options_for_unmount() {
 }
 
 unmount_block() {
+	local device="${1%% - *}";
 	unmount_success=true;
-	udisksctl unmount -b $1 || unmount_success=false;
+	udisksctl unmount -b "$device" || unmount_success=false;
 
 	if [ "${unmount_success}" = true ]; then
-		notify-send "Unmount - $1" "You can now remove the device.";
+		notify-send "Unmount - $device" "You can now remove the device.";
 	else
 		sleep 5;
 	fi
 }
 
 mount_block() {
+	local device="${1%% - *}";
 	mount_success=true;
-	udisksctl mount -b $1 || mount_success=false;
+	udisksctl mount -b "$device" || mount_success=false;
 
 	if [ "${mount_success}" = true ]; then
-		mountpoint=$(mount | grep "$1" | awk -F' ' '{print $3}');
-		notify-send "Mount - $1" "$mountpoint";
+		mountpoint=$(mount | grep "^$device " | awk -F' ' '{print $3}');
+		notify-send "Mount - $device" "$mountpoint";
 	else
 		sleep 5;
 	fi
