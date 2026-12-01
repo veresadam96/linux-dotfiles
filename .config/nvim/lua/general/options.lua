@@ -72,7 +72,7 @@ vim.o.shiftwidth = 4
 vim.o.laststatus = 2
 
 -- Options for diff mode
-vim.o.diffopt = "vertical"
+vim.opt.diffopt:append({ 'vertical', 'followwrap', 'iwhite' })
 
 --rounded borders (for blink.cmp)
 vim.o.winborder = 'rounded'
