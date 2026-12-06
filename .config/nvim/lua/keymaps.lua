@@ -30,6 +30,10 @@ function M.main_keymaps()
 	keymap_set("v", "<s-tab>", "<gv", { noremap = true })
 	keymap_set("i", "<s-tab>", "<esc>:<<cr>gi", { noremap = true, silent = true })
 
+	-- Folding
+	keymap_set("n", "<leader><right>", "zO", { noremap = true, desc = "Open fold and everything nested in it" })
+	keymap_set("n", "<leader><left>", "zc", { noremap = true, desc = "Close fold" })
+
 	-- Moving lines
 	keymap_set("n", "<s-up>", ":m.-2<cr>==", { noremap = true })
 	keymap_set("n", "<s-down>", ":m.+1<cr>==", { noremap = true })
