@@ -8,7 +8,7 @@ function M.create_floating_window(opts)
 	local col = opts.column or math.floor((vim.o.columns - width) / 2)
 	local row = opts.row or math.floor((vim.o.lines - height) / 2)
 
-	local buf = vim.api.nvim_create_buf(true, false)
+	local buf = opts.buf or vim.api.nvim_create_buf(true, false)
 	local win_config = {
 		relative = "editor",
 		width = width,

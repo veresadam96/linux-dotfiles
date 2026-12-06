@@ -61,7 +61,6 @@ function M.main_keymaps()
 	keymap_set("n", "<leader>df", function() vim.diagnostic.open_float() end, { noremap = true })
 
 	-- Terminal
-	keymap_set("t", "<c-t>", "<c-\\><c-n>:bw!<cr>", { noremap = true, silent = true })
 	keymap_set("t", "<c-q>", "<c-\\><c-n>")
 	keymap_set("t", "<c-left>", "<c-\\><c-n><c-w>h", { silent = true })
 	keymap_set("t", "<c-down>", "<c-\\><c-n><c-w>j", { silent = true })
@@ -117,6 +116,7 @@ end
 
 function M.floating_terminal_keymaps()
 	keymap_set("n", "<c-t>", ":FloatingTerminal<cr>", { noremap = true, silent = true })
+	keymap_set("t", "<c-t>", "<c-\\><c-n>:FloatingTerminal<cr>", { noremap = true, silent = true })
 end
 
 function M.nnn_keymaps()
