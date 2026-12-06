@@ -67,7 +67,7 @@ packages() {
 	#fonts
 	packages+=("ttf-font-awesome" "ttf-roboto" "noto-fonts" "noto-fonts-emoji" "noto-fonts-extra" "noto-fonts-cjk" "ttf-nerd-fonts-symbols" "ttf-nerd-fonts-symbols-mono" "ttf-jetbrains-mono" "ttf-liberation");
 	#dev-general
-	packages+=("docker" "docker-compose");
+	packages+=("docker" "docker-compose" "tree-sitter-cli");
 	#dev-build
 	packages+=("make" "ninja" "meson");
 	#dev-linters
