@@ -3,7 +3,7 @@ local M = {}
 local function find_venv(bufnr)
 	local fname = vim.api.nvim_buf_get_name(bufnr)
 	local start_path = fname ~= "" and vim.fs.dirname(fname) or vim.uv.cwd()
-	return vim.fs.find(".venv", { path = start_path, upward = true, type = "directory" })[1]
+	return vim.fs.find({ ".venv", "venv" }, { path = start_path, upward = true, type = "directory" })[1]
 end
 
 local function start_pylsp(bufnr, capabilities)
@@ -27,6 +27,8 @@ local function start_pylsp(bufnr, capabilities)
 		cmd = cmd,
 		root_dir = root_dir,
 		capabilities = capabilities,
+		-- Lets a globally installed pylsp find the packages of the venv
+		settings = venv and { pylsp = { plugins = { jedi = { environment = venv } } } } or nil,
 	}, { bufnr = bufnr })
 end
 
