@@ -62,7 +62,7 @@ function M.main_keymaps()
 
 	-- Terminal
 	keymap_set("t", "<c-t>", "<c-\\><c-n>:bw!<cr>", { noremap = true, silent = true })
-	keymap_set("t", "<esc><esc>", "<c-\\><c-n>")
+	keymap_set("t", "<c-q>", "<c-\\><c-n>")
 	keymap_set("t", "<c-left>", "<c-\\><c-n><c-w>h", { silent = true })
 	keymap_set("t", "<c-down>", "<c-\\><c-n><c-w>j", { silent = true })
 	keymap_set("t", "<c-up>", "<c-\\><c-n><c-w>k", { silent = true })
