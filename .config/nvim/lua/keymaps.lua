@@ -250,6 +250,7 @@ function M.lsp_keymaps(event)
 	keymap_set("n", "<leader>ci", vim.lsp.buf.implementation, opts)
 	keymap_set("n", "<leader>cd", vim.lsp.buf.definition, opts)
 	keymap_set("n", "<leader>cD", vim.lsp.buf.declaration, opts)
+	keymap_set({ "n", "v" }, "<leader>cf", function() vim.lsp.buf.format() end, opts)
 
 	if client then
 		if client:supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint, event.buf) then
