@@ -1,3 +1,4 @@
+local diffview = require("plugins.mine.diffview")
 local floating_window = require("plugins.mine.floating_window")
 
 require("keymaps").lazygit_keymaps()
@@ -17,12 +18,9 @@ local function open_pending()
 	if state.prev_win and vim.api.nvim_win_is_valid(state.prev_win) then
 		vim.api.nvim_set_current_win(state.prev_win)
 	end
+	diffview.diff_off()
 	local line = pending.line and ("+" .. pending.line .. " ") or ""
 	vim.cmd("edit " .. line .. vim.fn.fnameescape(pending.file))
-	-- Diffview toggles, so close an already open diff first
-	if vim.wo.diff then
-		vim.cmd("Diffview")
-	end
 	vim.cmd("Diffview")
 end
 

@@ -28,3 +28,5 @@ local function diff_view()
 end
 
 vim.api.nvim_create_user_command('Diffview', diff_view, {})
+
+return { diff_off = diff_off }
