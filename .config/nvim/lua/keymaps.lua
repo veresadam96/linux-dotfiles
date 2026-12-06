@@ -6,7 +6,7 @@ end
 
 function M.main_keymaps()
 	-- Quit
-	keymap_set("n", "<esc><esc>", ":qa!<cr>", { noremap = true })
+	keymap_set("n", "<esc><esc>", ":qa<cr>", { noremap = true })
 
 	-- Remap macro recording
 	keymap_set("n", "<bs>", "q", { noremap = true })
