@@ -172,6 +172,10 @@ function M.diffview_keymaps()
 	keymap_set("n", "<leader>dv", "<esc>:Diffview<cr>", { noremap = true })
 end
 
+function M.blame_keymaps()
+	keymap_set("n", "<leader>gb", "<esc>:Blame<cr>", { noremap = true })
+end
+
 function M.lazygit_keymaps()
 	keymap_set("n", "<leader>lg", "<esc>:Lazygit<cr>", { noremap = true })
 end
