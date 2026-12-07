@@ -10,6 +10,7 @@ function M.main_keymaps()
 
 	-- Remap macro recording
 	keymap_set("n", "<bs>", "q", { noremap = true })
+	keymap_set("n", "q", "<nop>", { noremap = true })
 
 	-- Jump between tags
 	keymap_set("n", "<c-ő>", "<c-[>", { noremap = true })
@@ -126,8 +127,7 @@ function M.nnn_keymaps()
 		end
 		vim.cmd('Nnn')
 	end
-	keymap_set("n", "<leader>se", cmd, { noremap = true })
-	keymap_set("n", "q", cmd, { noremap = true })
+	keymap_set("n", "<leader>n", cmd, { noremap = true })
 end
 
 function M.netrw_keymaps()
