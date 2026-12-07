@@ -176,6 +176,10 @@ function M.blame_keymaps()
 	keymap_set("n", "<leader>gb", "<esc>:Blame<cr>", { noremap = true })
 end
 
+function M.blame_window_keymaps(show_commit)
+	keymap_set("n", "<cr>", show_commit, { buffer = 0, noremap = true })
+end
+
 function M.lazygit_keymaps()
 	keymap_set("n", "<leader>lg", "<esc>:Lazygit<cr>", { noremap = true })
 end

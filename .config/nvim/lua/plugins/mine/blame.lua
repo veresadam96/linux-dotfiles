@@ -1,6 +1,7 @@
 local floating_window = require("plugins.mine.floating_window")
+local keymaps = require("keymaps")
 
-require("keymaps").blame_keymaps()
+keymaps.blame_keymaps()
 
 local bound_opts = { scrollbind = true, cursorbind = true, wrap = false, foldenable = false }
 local blame_win = nil
@@ -68,7 +69,6 @@ local function show_commit(entry, dir)
 	local buf = scratch_buffer(lines)
 	floating_window.create_floating_window({ buf = buf })
 	vim.bo[buf].filetype = "git"
-	vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = buf })
 end
 
 vim.api.nvim_create_user_command("Blame", function()
@@ -115,8 +115,7 @@ vim.api.nvim_create_user_command("Blame", function()
 	set_opts(win, bound_opts)
 	set_opts(src_win, bound_opts)
 
-	vim.keymap.set("n", "<cr>", function() show_commit(entries[vim.fn.line(".")], dir) end, { buffer = buf })
-	vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = buf })
+	keymaps.blame_window_keymaps(function() show_commit(entries[vim.fn.line(".")], dir) end)
 
 	vim.api.nvim_create_autocmd("BufWipeout", {
 		buffer = buf,
