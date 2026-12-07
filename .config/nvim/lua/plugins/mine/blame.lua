@@ -62,7 +62,7 @@ local function show_commit(entry, dir)
 	if not entry or not is_committed(entry) then
 		return vim.notify("Blame: line is not committed yet")
 	end
-	local lines = git({ "show", "--stat", "--patch", entry.sha }, dir)
+	local lines = git({ "show", "-w", "--stat", "--patch", entry.sha }, dir)
 	if not lines then
 		return
 	end
@@ -84,7 +84,7 @@ vim.api.nvim_create_user_command("Blame", function()
 	end
 
 	local dir = vim.fs.dirname(file)
-	local args, stdin = { "blame", "--line-porcelain" }, nil
+	local args, stdin = { "blame", "-w", "--line-porcelain" }, nil
 	if vim.bo.modified then
 		vim.list_extend(args, { "--contents", "-" })
 		stdin = vim.api.nvim_buf_get_lines(src_buf, 0, -1, false)
