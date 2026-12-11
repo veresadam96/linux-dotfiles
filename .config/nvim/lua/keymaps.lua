@@ -260,6 +260,13 @@ function M.lsp_keymaps(event)
 	keymap_set("n", "<leader>ci", vim.lsp.buf.implementation, opts)
 	keymap_set("n", "<leader>cd", vim.lsp.buf.definition, opts)
 	keymap_set("n", "<leader>cD", vim.lsp.buf.declaration, opts)
+	keymap_set("n", "<leader>ct", vim.lsp.buf.type_definition, opts)
+	keymap_set("n", "<leader>cs", vim.lsp.buf.document_symbol, opts)
+	keymap_set("n", "<leader>cS", vim.lsp.buf.workspace_symbol, opts)
+	keymap_set("n", "<leader>cc", vim.lsp.buf.incoming_calls, opts)
+	keymap_set("n", "<leader>cC", vim.lsp.buf.outgoing_calls, opts)
+	keymap_set("n", "<leader>ch", function() vim.lsp.buf.typehierarchy("subtypes") end, opts)
+	keymap_set("n", "<leader>cH", function() vim.lsp.buf.typehierarchy("supertypes") end, opts)
 	keymap_set({ "n", "v" }, "<leader>cf", function() vim.lsp.buf.format() end, opts)
 
 	if client then
