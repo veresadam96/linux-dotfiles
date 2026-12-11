@@ -170,6 +170,8 @@ end
 
 function M.diffview_keymaps()
 	keymap_set("n", "<leader>dv", "<esc>:Diffview<cr>", { noremap = true })
+	keymap_set("n", "<leader><down>", "]c", { noremap = true, desc = "Next diff hunk" })
+	keymap_set("n", "<leader><up>", "[c", { noremap = true, desc = "Previous diff hunk" })
 end
 
 function M.blame_keymaps()
