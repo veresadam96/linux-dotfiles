@@ -47,37 +47,43 @@ vim.api.nvim_create_user_command("Livegrep", function()
 			--smart-case \
 			]] .. rg_filter() .. [[";
 		AWK_PIPE="| awk -F: '{print \$1\":\"\$2\":\"\$3}'";
-		IFS=: read -ra selected < <(
-			FZF_DEFAULT_COMMAND="$RG_PREFIX '' $AWK_PIPE" \
-			/bin/fzf \
-				--ansi \
-				--keep-right \
-				--layout=reverse \
-				--disabled \
-				--bind "change:reload:sleep 0.1; $RG_PREFIX {q} $AWK_PIPE || true" \
-				--delimiter : \
-				--preview 'bat --wrap=never --color=always {1} --highlight-line {2}' \
-				--preview-window 'right,50%,border-bottom,+{2}+1/3,~3'
-		)
-		if [ -n "${selected[0]}" ]; then
-			echo "${selected[0]} +${selected[1]}" > ]] .. tmp_file ..  [[;
-		else
-			echo "" > ]] .. tmp_file .. [[;
-		fi
+		FZF_DEFAULT_COMMAND="$RG_PREFIX '' $AWK_PIPE" \
+		/bin/fzf \
+			--ansi \
+			--keep-right \
+			--layout=reverse \
+			--disabled \
+			--multi \
+			--bind "ctrl-a:select-all+accept" \
+			--bind "change:reload:sleep 0.1; $RG_PREFIX {q} $AWK_PIPE || true" \
+			--delimiter : \
+			--preview 'bat --wrap=never --color=always {1} --highlight-line {2}' \
+			--preview-window 'right,50%,border-bottom,+{2}+1/3,~3' \
+			> ]] .. tmp_file .. [[;
 	]]
 	vim.fn.jobstart(cmd, {
 		term = true,
 		on_exit = function(_)
 			vim.cmd("bd!")
+			local items = {}
 			if utils.io.does_file_exist(tmp_file) then
-				local lines = utils.io.read_file_lines(tmp_file)
-				for _, line in ipairs(lines) do
-					if (line:len() > 0) then
-						local line_split = vim.split(line, " ")
-						vim.cmd("edit " .. line_split[2] .. " " .. vim.fn.fnameescape(line_split[1]))
-						break
+				for _, line in ipairs(utils.io.read_file_lines(tmp_file)) do
+					local file, lnum, col = line:match("^(.-):(%d+):(%d+)$")
+					if file then
+						table.insert(items, { filename = file, lnum = tonumber(lnum), col = tonumber(col) })
 					end
 				end
+			end
+			if #items == 1 then
+				vim.cmd("edit +" .. items[1].lnum .. " " .. vim.fn.fnameescape(items[1].filename))
+			elseif #items > 1 then
+				local files = {}
+				for _, item in ipairs(items) do
+					files[item.filename] = files[item.filename] or vim.fn.readfile(item.filename)
+					item.text = files[item.filename][item.lnum]
+				end
+				vim.fn.setqflist({}, " ", { title = "Livegrep", items = items })
+				vim.cmd("copen | cc 1")
 			end
 			vim.cmd("redraw!")
 		end,
