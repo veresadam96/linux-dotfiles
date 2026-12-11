@@ -31,7 +31,7 @@ local function format_uri(uri)
 		local class = uri:match('contents/[%a%d._-]+/[%a%d._-]+/([%a%d$]+).class') or ''
 		return string.format('%s::%s', package, class)
 	else
-		return vim.fn.fnamemodify(vim.uri_to_fname(uri), ':.')
+		return vim.fn.fnamemodify(vim.uri.to_fname(uri), ':.')
 	end
 end
 
@@ -40,7 +40,7 @@ function M.mode()
 end
 
 function M.file()
-	return format_uri(vim.uri_from_bufnr(vim.api.nvim_get_current_buf()))
+	return format_uri(vim.uri.from_buf(vim.api.nvim_get_current_buf()))
 end
 
 function M.diagnostics()

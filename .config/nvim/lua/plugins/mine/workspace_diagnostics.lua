@@ -8,7 +8,7 @@ local function trigger_workspace_diagnostics(client, workspace_files)
 			if vim.tbl_contains(client.config.filetypes, filetype) then
 				local params = {
 					textDocument = {
-						uri = vim.uri_from_fname(path),
+						uri = vim.uri.from_fname(path),
 						version = 0,
 						text = vim.fn.join(vim.fn.readfile(path), "\n"),
 						languageId = filetype

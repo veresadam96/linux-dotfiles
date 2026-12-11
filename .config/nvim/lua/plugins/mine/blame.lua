@@ -118,7 +118,7 @@ vim.api.nvim_create_user_command("Blame", function()
 	keymaps.blame_window_keymaps(function() show_commit(entries[vim.fn.line(".")], dir) end)
 
 	vim.api.nvim_create_autocmd("BufWipeout", {
-		buffer = buf,
+		buf = buf,
 		once = true,
 		callback = function()
 			blame_win = nil

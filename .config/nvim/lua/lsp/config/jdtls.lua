@@ -135,14 +135,14 @@ function M.buf_attach_client(bufnr, client_id)
 		if altbuf and altbuf > 0 then
 			return vim.lsp.buf_attach_client(bufnr, client_id)
 		end
-	elseif vim.startswith(vim.uri_from_bufnr(bufnr), "file://") then
+	elseif vim.startswith(vim.uri.from_buf(bufnr), "file://") then
 		return vim.lsp.buf_attach_client(bufnr, client_id)
 	end
 	print('No active LSP client found to use for document')
 end
 
 function M.open_classfile(fname)
-	local uri = vim.uri_from_fname(fname)
+	local uri = vim.uri.from_fname(fname)
 	local is_jdt_uri = vim.startswith(fname, "jdt://")
 	local is_file_uri = vim.startswith(uri, "file://")
 	assert(is_jdt_uri or is_file_uri, "Wrong URI for jdtls decompilation: " .. (is_jdt_uri and fname or uri))
